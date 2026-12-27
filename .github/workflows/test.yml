@@ -1,0 +1,35 @@
+name: Build test
+# Creates a blank Expo app and runs the build steps of the skill's own ios.yml on it.
+on:
+  push:
+    branches: [main]
+    paths: ['skills/iphone-no-mac/assets/**', '.github/workflows/test.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  blank-app:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Make a blank Expo app
+        run: |
+          npx --yes create-expo-app@latest app --template blank --yes
+          cd app && node -e "const f='app.json',j=JSON.parse(fs.readFileSync(f));j.expo.ios={...j.expo.ios,bundleIdentifier:'com.example.blankapp'};fs.writeFileSync(f,JSON.stringify(j,null,2))"
+          test -f package-lock.json
+      - name: Take the commands from ios.yml
+        run: |
+          ruby -ryaml -e 'YAML.load_file("skills/iphone-no-mac/assets/ios.yml")["jobs"]["build"]["steps"].select{|s|s["run"]&&!s["if"]}.each_with_index{|s,i|File.write("step#{i}.sh",s["run"])}'
+          ls step*.sh
+      - name: Run them
+        working-directory: app
+        run: for s in ../step*.sh; do echo "== $s"; cat "$s"; bash -e "$s"; done
+      - name: Check the .ipa
+        run: unzip -l app/App.ipa | grep "Payload/.*\.app/main.jsbundle"
+      - uses: actions/upload-artifact@v4
+        with: { name: App, path: app/App.ipa, retention-days: 3 }
+      - if: failure()
+        run: grep -n "error:" app/build.log | head -30 || true

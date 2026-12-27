@@ -1,0 +1,8 @@
+{
+  "name": "iphone-no-mac",
+  "version": "1.0.0",
+  "description": "Test your Expo app on a real iPhone from Windows or Linux, without owning a Mac.",
+  "author": { "name": "Achref Ben Yaagoub", "url": "https://github.com/Achref200" },
+  "repository": "https://github.com/Achref200/iphone-no-mac",
+  "license": "MIT"
+}

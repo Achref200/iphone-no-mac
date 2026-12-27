@@ -1,0 +1,37 @@
+name: iPhone app
+# Builds an unsigned .ipa of your Expo app on GitHub's Mac.
+# Put this file in your project at .github/workflows/ios.yml
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - name: Use the newest Xcode
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+      - run: npm ci
+      - run: npx expo prebuild --platform ios
+      - name: Build
+        run: |
+          set -o pipefail
+          W=$(ls -d ios/*.xcworkspace); S=$(basename "$W" .xcworkspace)
+          xcodebuild -workspace "$W" -scheme "$S" -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" | tee build.log | tail -60
+      - name: Pack
+        run: |
+          APP=$(ls -d build/Build/Products/Release-iphoneos/*.app)
+          test -f "$APP/main.jsbundle"
+          mkdir Payload && cp -R "$APP" Payload/
+          zip -qry App.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: { name: App, path: App.ipa, retention-days: 14 }
+      - if: failure()
+        run: grep -n "error:" build.log | head -30 || true

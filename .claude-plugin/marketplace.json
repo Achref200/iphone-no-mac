@@ -1,0 +1,12 @@
+{
+  "name": "iphone-no-mac",
+  "description": "Test your Expo app on a real iPhone without owning a Mac.",
+  "owner": { "name": "Achref Ben Yaagoub" },
+  "plugins": [
+    {
+      "name": "iphone-no-mac",
+      "source": "./",
+      "description": "Builds an Expo app on GitHub's Mac, then guides you through signing and installing it on your iPhone."
+    }
+  ]
+}
