@@ -55,6 +55,7 @@ If it fails, read `gh run view <id> --log-failed`:
 | --- | --- |
 | prebuild asks for a bundle identifier | step 1.1 is missing |
 | `npm ci` complains about the lock file | run `npm install`, commit the lock file |
+| "The job was not acquired by Runner" | GitHub had no free Mac. Nothing is wrong with the app: `gh run rerun <id>` |
 | `macos-26` is unknown | use a current label from GitHub's list of hosted runners |
 | no `main.jsbundle` | the build is not Release |
 | compile error in a package | align versions with `npx expo install --check` |

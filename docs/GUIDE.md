@@ -16,6 +16,8 @@ Xcode still does the build, but on GitHub's Mac. You never install it.
 2. Wait. My app took 6 min 13 s.
 3. Open the finished run, download `App` under Artifacts and unzip it. Inside is `App.ipa`.
 
+If it says "The job was not acquired by Runner", GitHub had no free Mac. Press Re-run jobs.
+
 Cost: standard GitHub machines are free for public repositories. A private repository uses your plan's included amount, and Mac minutes cost more than Linux ones. Check your billing page.
 
 ## 3. Sign and install it with iloader
