@@ -4,7 +4,9 @@ A Claude skill that helps you put your own Expo app on a real iPhone, from Windo
 
 [![Build test](https://github.com/Achref200/iphone-no-mac/actions/workflows/test.yml/badge.svg)](https://github.com/Achref200/iphone-no-mac/actions/workflows/test.yml)
 
-<img src="docs/poster.png" width="420" alt="The four steps: make the app with Expo on your PC, GitHub's Mac builds it, iloader signs it with a free Apple ID, then you test it on your iPhone.">
+[<img src="docs/preview.gif" width="400" alt="Video: the four steps to put your app on an iPhone without a Mac.">](https://github.com/Achref200/iphone-no-mac/blob/main/docs/video.mp4)
+
+**[Watch the full video with sound (59 seconds)](https://github.com/Achref200/iphone-no-mac/blob/main/docs/video.mp4)**
 
 ## Install the skill
 
@@ -40,6 +42,8 @@ You type your Apple ID yourself, in iloader. Claude never needs your password.
 ## Without Claude
 
 Follow [the guide](docs/GUIDE.md) and copy [ios.yml](skills/iphone-no-mac/assets/ios.yml) into your project.
+
+<img src="docs/poster.png" width="420" alt="The four steps: make the app with Expo on your PC, GitHub's Mac builds it, iloader signs it with a free Apple ID, then you test it on your iPhone.">
 
 ## Good to know
 
