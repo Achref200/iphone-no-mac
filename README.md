@@ -4,9 +4,9 @@ A Claude skill that helps you put your own Expo app on a real iPhone, from Windo
 
 [![Build test](https://github.com/Achref200/iphone-no-mac/actions/workflows/test.yml/badge.svg)](https://github.com/Achref200/iphone-no-mac/actions/workflows/test.yml)
 
-[<img src="docs/preview.gif" width="400" alt="Video: the four steps to put your app on an iPhone without a Mac.">](https://github.com/Achref200/iphone-no-mac/blob/main/docs/video.mp4)
+[<img src="docs/preview.gif" width="400" alt="Video: the four steps to put your app on an iPhone without a Mac.">](https://achref200.github.io/iphone-no-mac/)
 
-**[Watch the full video with sound (59 seconds)](https://github.com/Achref200/iphone-no-mac/blob/main/docs/video.mp4)**
+**[Watch the full video with sound (59 seconds)](https://achref200.github.io/iphone-no-mac/)**
 
 ## Install the skill
 
